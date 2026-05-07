@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e0e0e">
+<title>Athletic Strength & Conditioning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-home" href="index.html">ASC</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="session-a.html">Session A</a>
+    <a href="session-b.html">Session B</a>
+    <a href="session-c.html">Session C</a>
+    <a href="session-d.html">Session D</a>
+    <a href="summary.html">Summary</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-label">4-session · 9-day cycle · ~55 min each</p>
+  <h1 class="hero-title">Athletic Strength &amp;<br>Conditioning</h1>
+  <p class="hero-sub">Strength + mobility + calisthenics skills + conditioning. Built for a body that moves, not just one that looks good.</p>
+</div>
+
+<div class="session-grid">
+  <a href="session-a.html" class="s-card s-card-a">
+    <div class="s-card-badge">Session A</div>
+    <div class="s-card-title">Hinge &amp; Press</div>
+    <div class="s-card-sub">Deadlift · Military press · Weighted pull-up · Loaded carry</div>
+  </a>
+  <a href="session-b.html" class="s-card s-card-b">
+    <div class="s-card-badge">Session B</div>
+    <div class="s-card-title">Single-leg &amp; Row</div>
+    <div class="s-card-sub">Bulgarian split squat · DB bench · Chest row · Medball rotation</div>
+  </a>
+  <a href="session-c.html" class="s-card s-card-c">
+    <div class="s-card-badge">Session C</div>
+    <div class="s-card-title">Squat &amp; Pull</div>
+    <div class="s-card-sub">Back squat · Weighted pull-up · Dip · Bodyweight AMRAP</div>
+  </a>
+  <a href="session-d.html" class="s-card s-card-d">
+    <div class="s-card-badge">Session D</div>
+    <div class="s-card-title">Athletic Engine</div>
+    <div class="s-card-sub">Trap bar · Landmine press · Cable row · Bike + carry circuit</div>
+  </a>
+</div>
+
+<section>
+  <div class="section-title">9-day cycle tracker</div>
+  <div class="cycle">
+    <div class="cycle-days" id="cycleDays"></div>
+    <p class="cycle-hint">Tap a day to mark it done. Progress resets after day 9.</p>
+    <button class="cycle-reset" onclick="resetCycle()">Reset cycle</button>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Session structure — every session</div>
+  <div class="block" style="margin-bottom:0">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0">
+      <div style="padding:14px 12px;text-align:center;border-right:1px solid var(--border)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--text)">8'</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Warm-up<br>+ skill</div>
+      </div>
+      <div style="padding:14px 12px;text-align:center;border-right:1px solid var(--border)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--text)">28'</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Strength<br>block</div>
+      </div>
+      <div style="padding:14px 12px;text-align:center;border-right:1px solid var(--border)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--text)">15'</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Met-con<br>circuit</div>
+      </div>
+      <div style="padding:14px 12px;text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--text)">5'</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">Finisher<br>(optional)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Coaches &amp; references</div>
+  <div class="block">
+    <div style="padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px">
+      <span class="alt">Eugene Teo — @coacheugeneteo</span>
+      <span class="alt">Marcus Filly — @marcusfilly</span>
+      <span class="alt">Zack Telander — YouTube</span>
+      <span class="alt">Tom Merrick — calisthenics</span>
+      <span class="alt">Dr. Pat Davidson — athletic dev</span>
+    </div>
+  </div>
+</section>
+
+<script>
+const DAYS = [
+  { label: 'D1 — A', cls: 'd-pill-a', href: 'session-a.html' },
+  { label: 'D2 — rest', cls: 'd-pill-r', href: null },
+  { label: 'D3 — B', cls: 'd-pill-b', href: 'session-b.html' },
+  { label: 'D4 — rest', cls: 'd-pill-r', href: null },
+  { label: 'D5 — C', cls: 'd-pill-c', href: 'session-c.html' },
+  { label: 'D6 — rest', cls: 'd-pill-r', href: null },
+  { label: 'D7 — D', cls: 'd-pill-d', href: 'session-d.html' },
+  { label: 'D8 — rest', cls: 'd-pill-r', href: null },
+  { label: 'D9 — active', cls: 'd-pill-r', href: null },
+];
+
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem('cycleDone') || '[]'); } catch { return []; }
+}
+function saveDone(arr) {
+  try { localStorage.setItem('cycleDone', JSON.stringify(arr)); } catch {}
+}
+
+function renderCycle() {
+  const done = loadDone();
+  const container = document.getElementById('cycleDays');
+  container.innerHTML = '';
+  DAYS.forEach((d, i) => {
+    const el = document.createElement('span');
+    el.className = 'd-pill ' + d.cls + (done.includes(i) ? ' done' : '');
+    el.textContent = d.label;
+    el.onclick = () => {
+      const arr = loadDone();
+      const idx = arr.indexOf(i);
+      if (idx === -1) arr.push(i); else arr.splice(idx, 1);
+      saveDone(arr);
+      renderCycle();
+    };
+    container.appendChild(el);
+  });
+}
+
+function resetCycle() { saveDone([]); renderCycle(); }
+renderCycle();
+</script>
+</body>
+</html>
