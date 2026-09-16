@@ -1,6 +1,6 @@
 # Athletic Strength & Conditioning
 
-Personal workout program — 4 sessions, 9-day cycle, ~55 min each.
+Personal workout program — 4 sessions, 9-day cycle, ~50-58 min each.
 
 ## Files
 
@@ -25,7 +25,7 @@ Takes about 1–2 minutes to go live after saving.
 
 ## Add to phone home screen
 
-**iOS (Safari):** Open the site → Share button → "Add to Home Screen"  
+**iOS (Safari):** Open the site → Share button → "Add to Home Screen"
 **Android (Chrome):** Open the site → three-dot menu → "Add to Home Screen"
 
 This makes it feel like a native app on your phone.
