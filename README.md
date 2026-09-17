@@ -10,6 +10,7 @@ Personal workout program — 4 sessions, 9-day cycle, ~50-58 min each.
 - `session-c.html` — Session C: Squat & Pull
 - `session-d.html` — Session D: Athletic Engine
 - `summary.html` — Full program summary & progression plan
+- `stretch.html` — Stretch & Mobility: chest, shoulders, twists, backbends — meditation companion for rest days
 - `style.css` — Shared styles
 
 ## Deploy to GitHub Pages
